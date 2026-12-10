@@ -51,6 +51,7 @@ When you use it, Claude sends your requests (post text, media, target accounts, 
 Some tools pass your request to another AI model, and that model writes the result that comes back to Claude:
 
 - **Writing and checking text**: `create_channel_texts` (a post for each channel), `create_persona` and `analyze_persona` (writing personas), `create_carousel` (slide text and layout), and `check_spelling` (spelling fixes) use Google's Gemini models and Anthropic's Claude models. Posteady sends these requests through OpenRouter and Vercel AI Gateway: one is the main route and the other is the backup.
+- **Client report summaries**: to write the `aiSummary` section, `create_client_report` sends the report's metrics and post excerpts to Anthropic's Claude, through the same OpenRouter and Vercel AI Gateway routes. Without `sections`, a report uses the workspace's saved sections, and if none are saved, every section including `aiSummary`. To make a report without it, pass `sections` without `aiSummary`.
 - **Speech to text**: when `create_carousel` uses a video from your library (`videoMediaId`) or makes video clip cards (`videoClips`), Groq (Whisper) transcribes what is said, with AssemblyAI as a backup. For a YouTube link given as `url`, Posteady reads the video's existing captions instead.
 - **Background removal**: `remove_image_background` cuts the subject out of a photo in your Posteady library with BiRefNet, run by fal.ai. It doesn't generate new image content.
 
