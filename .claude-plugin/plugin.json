@@ -1,0 +1,28 @@
+{
+  "name": "posteady",
+  "displayName": "Posteady",
+  "version": "1.0.0",
+  "description": "Draft, schedule, publish, and analyze social media posts across Threads, Instagram, X, LinkedIn, TikTok, YouTube, and Facebook with Posteady.",
+  "author": {
+    "name": "Truewood Labs",
+    "url": "https://www.posteady.com"
+  },
+  "homepage": "https://www.posteady.com/docs/en/mcp/claude",
+  "repository": "https://github.com/posteady-com/claude-plugin",
+  "license": "Apache-2.0",
+  "privacyPolicyUrl": "https://www.posteady.com/privacy-policy",
+  "keywords": [
+    "social-media",
+    "scheduling",
+    "publishing",
+    "analytics",
+    "threads",
+    "instagram",
+    "x",
+    "linkedin",
+    "tiktok",
+    "youtube",
+    "facebook",
+    "carousel"
+  ]
+}
