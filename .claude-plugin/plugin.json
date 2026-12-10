@@ -12,6 +12,7 @@
   "license": "Apache-2.0",
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://www.posteady.com/docs/en/mcp/claude",
+  "supportUrl": "https://www.posteady.com/support",
   "privacyPolicyUrl": "https://www.posteady.com/privacy-policy",
   "termsOfServiceUrl": "https://www.posteady.com/terms-of-service",
   "keywords": [
