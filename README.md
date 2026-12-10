@@ -46,6 +46,16 @@ The plugin contains only Markdown and JSON. It runs no code on your computer and
 
 When you use it, Claude sends your requests (post text, media, target accounts, and schedule times) to your Posteady account through `https://www.posteady.com/api/mcp`, and Posteady publishes to the social accounts you connected. Your social account tokens stay on Posteady's servers. How Posteady handles your data is described in the [Privacy Policy](https://www.posteady.com/privacy-policy).
 
+## AI models
+
+Some tools pass your request to another AI model, and that model writes the result that comes back to Claude:
+
+- **Writing and checking text**: `create_channel_texts` (a post for each channel), `create_persona` and `analyze_persona` (writing personas), `create_carousel` (slide text and layout), and `check_spelling` (spelling fixes) use Google's Gemini models and Anthropic's Claude models. Posteady sends these requests through OpenRouter, with Vercel AI Gateway as a backup route.
+- **Speech to text**: when `create_carousel` starts from a video, Groq (Whisper) transcribes what is said, with AssemblyAI as a backup.
+- **Background removal**: `remove_image_background` cuts the subject out of a photo in your Posteady library with BiRefNet, run by fal.ai. It doesn't generate new image content.
+
+The other tools read or change your Posteady data without an AI model. Posteady doesn't use your content to train its own AI models.
+
 ## Documentation and support
 
 - [Claude connection guide](https://www.posteady.com/docs/en/mcp/claude)
