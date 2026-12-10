@@ -10,7 +10,10 @@
   "homepage": "https://www.posteady.com/docs/en/mcp/claude",
   "repository": "https://github.com/posteady-com/claude-plugin",
   "license": "Apache-2.0",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://www.posteady.com/docs/en/mcp/claude",
   "privacyPolicyUrl": "https://www.posteady.com/privacy-policy",
+  "termsOfServiceUrl": "https://www.posteady.com/terms-of-service",
   "keywords": [
     "social-media",
     "scheduling",
