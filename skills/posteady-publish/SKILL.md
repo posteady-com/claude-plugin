@@ -14,9 +14,10 @@ description: >-
    - If the user wants to post to a platform that isn't connected in that workspace, ask whether they want to connect it. Only when they do, call `create_account_connect_link` with the same `workspaceId` and share the link so they can connect the account in their browser. Writing copy alone doesn't need a connected account.
 
 2. **Prepare platform-appropriate content**
-   - Pass the `workspaceId` from step 1 to `list_personas`, `create_channel_texts`, `check_spelling`, and `save_draft`. Without it, they run in the connection's default workspace, which can belong to another organization with its own brand rules and credits. `save_draft` without `accountIds` saves the draft and counts the usage there.
+   - Pass the `workspaceId` from step 1 to `list_personas`, `create_channel_texts`, `check_spelling`, `check_claims`, and `save_draft`. Without it, they run in the connection's default workspace, which can belong to another organization with its own brand rules and credits. `save_draft` without `accountIds` saves the draft and counts the usage there.
    - When the user wants persona-matched copy across multiple channels from one source, check `list_personas` and use `create_channel_texts` (note: uses credits).
    - If the user asks to check spelling or grammar before posting, call `check_spelling` (note: uses credits).
+   - If the user asks to check the post for claims that break their ad standards, such as cosmetics or food efficacy claims, call `check_claims` (note: uses credits for text not checked before).
    - If the user wants music on a TikTok video, call `list_tiktok_commercial_music` with the TikTok `accountId` and let the user pick a track (each has a `previewUrl`). Pass its `songClipId`, `title`, `artist`, and `durationSec` as `video.commercialMusic`. It isn't available with `mode: "inbox"`.
    - If the user only wants copy ideas, return the text in the chat. Call `save_draft` only when the user asks to save it in Posteady: it writes to the workspace's Drafts list and counts toward monthly API/MCP usage.
 
